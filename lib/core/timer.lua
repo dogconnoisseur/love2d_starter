@@ -1,4 +1,5 @@
 -- Delays, repeats and tweens.
+-- Standalone: no other modules needed. local Timer = require("lib.core.timer")
 --
 --   local timer = Timer:new()          -- one per state, so pausing a state pauses its timers
 --   timer:after(1, function() ... end)

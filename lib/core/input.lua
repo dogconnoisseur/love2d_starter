@@ -1,4 +1,6 @@
 -- Action-based input.
+-- Standalone: no other modules needed. local Input = require("lib.core.input")
+-- Forward LÖVE's key, mouse, gamepad and focus callbacks to it (see the README).
 --
 -- Bindings map action names to a list of inputs:
 --   keyboard keys:    "space", "a", "left", ...  (love KeyConstant)
@@ -100,7 +102,7 @@ function Input:release(input)
 	end
 end
 
--- LÖVE callbacks (forwarded from main.lua) --
+-- LÖVE callbacks (forward these from your main.lua) --
 
 function Input:keypressed(key, _, is_repeat)
 	if not is_repeat then

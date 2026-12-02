@@ -1,4 +1,5 @@
 -- Stack-based state manager.
+-- Standalone: no other modules needed. local StateManager = require("lib.core.state_manager")
 --
 -- A state is a table with any of these optional methods:
 --   enter(previous, ...)  pushed or switched to (extra args from push/switch)

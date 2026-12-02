@@ -1,4 +1,5 @@
 -- Loads assets on first use and caches them.
+-- Standalone: no other modules needed. local Assets = require("lib.core.assets")
 --
 --   assets:image("player.png")         -- assets/images/player.png
 --   assets:font(16)                    -- LÖVE's default font at size 16 (in game units)
@@ -52,8 +53,8 @@ function Assets:image(name)
 	return image
 end
 
--- Re-renders fonts at a new pixel density. main.lua calls this with the
--- viewport's render_scale so text stays sharp when the window is resized.
+-- Re-renders fonts at a new pixel density, for sharp text when drawing scaled
+-- (pass the viewport's render_scale). Leave at 1 if you don't scale.
 ---@param scale number
 function Assets:set_font_scale(scale)
 	if scale ~= self.font_scale then

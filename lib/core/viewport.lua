@@ -1,4 +1,5 @@
 -- Game resolution, scaled to the window.
+-- Standalone: no other modules needed. local Viewport = require("lib.core.viewport")
 --
 -- Everything between viewport:start() and viewport:finish() is drawn to a
 -- canvas, which is then scaled to the window. Game code always draws in game
@@ -64,7 +65,7 @@ function Viewport:new(width, height, mode, high_res)
 	return instance
 end
 
--- Call from love.resize (main.lua already does).
+-- Call from love.resize.
 function Viewport:resize(window_width, window_height)
 	if window_width <= 0 or window_height <= 0 then
 		return -- minimized
