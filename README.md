@@ -12,6 +12,7 @@ Popular community libraries for [LÖVE](https://love2d.org) 11.5, collected in `
 | [bump](https://github.com/kikito/bump.lua) | `lib.bump` | AABB collision detection and response | v3.1.7, `95d9e40` |
 | [anim8](https://github.com/kikito/anim8) | `lib.anim8` | sprite sheet animations | v2.3.1, `bd38def` |
 | [lume](https://github.com/rxi/lume) | `lib.lume` | math, table and string helpers | `98847e7` |
+| [STI](https://github.com/karai17/Simple-Tiled-Implementation) | `lib.sti` | loads and draws [Tiled](https://www.mapeditor.org) maps; bump and box2d plugins | v1.2.3.0, `9117f09` |
 
 All are MIT-licensed; the license texts are in `lib/licenses/`. Each library's own README,
 linked above, documents its full API.
@@ -35,6 +36,15 @@ Some things the individual READMEs don't spell out:
   that state. Tween easings are strings like `"out-quad"` or `"in-out-back"`.
 - **classic vs hump.class**: both are here; pick one. classic uses `Base:extend()` and
   `Child.super.new(self, ...)`.
+
+- **STI**: export maps from Tiled as Lua (File → Export As → `.lua`) and load them with
+  `sti("maps/level.lua", { "bump" })`. `map:bump_init(world)` adds every tile or object with
+  the custom property `collidable = true` to a bump world. To draw through a camera, pass a
+  translation and scale: `map:draw(-cam_x, -cam_y, scale)`.
+- **Pixel art**: call `love.graphics.setDefaultFilter("nearest", "nearest")` before loading
+  images or maps, keep push's `canvas = true` so everything is drawn at game size and scaled
+  up once, and round camera positions with `math.floor` to avoid shimmering and seams
+  between tiles.
 
 ## Updating a library
 
