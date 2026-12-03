@@ -36,7 +36,6 @@ Some things the individual READMEs don't spell out:
   that state. Tween easings are strings like `"out-quad"` or `"in-out-back"`.
 - **classic vs hump.class**: both are here; pick one. classic uses `Base:extend()` and
   `Child.super.new(self, ...)`.
-
 - **STI**: export maps from Tiled as Lua (File → Export As → `.lua`) and load them with
   `sti("maps/level.lua", { "bump" })`. `map:bump_init(world)` adds every tile or object with
   the custom property `collidable = true` to a bump world. To draw through a camera, pass a
